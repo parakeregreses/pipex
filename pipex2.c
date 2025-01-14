@@ -23,7 +23,7 @@ int  main(int argc, char **argv, char **envp)
       dup2(fd[0], 0); //on "redirigie" l'entrée standart dans notre pipe. Maintenant, si on lit sur fd = 0, on lit sur notre pipe (donc sur file1).
       close(fp[0]); //?? cf système unix
       close(fp[1]);
-      execve(strjoin("usr/bin", argv[i + 2]), arguments, envp); #execve met son résultat dans la sortie standart, donc dans ce pipe. 
+      execve(strjoin("usr/bin", argv[i + 2]), arguments, envp); //xecve met son résultat dans la sortie standart, donc dans ce pipe. ! execve ne peut pas lire et écrire depuis le même pipe car si elle écrit depuis pipe1 dont bout écriture pas fermé elle n'arrête pas sa lecture !!!
       perror("execve:");
       exit(EXIT_FAILURE);
     }
