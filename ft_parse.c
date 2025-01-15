@@ -14,7 +14,10 @@
 
 int	ft_parse(int argc, char **argv)
 {
-	if (argc < 5 || argv == NULL)
-		return (1);
-	return (0);
+	if (argc == 0 || argv == NULL)
+	{
+		printf("wrong parse\n");
+		return (0);
+	}
+	return (1);
 }

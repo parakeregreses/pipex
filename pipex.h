@@ -27,5 +27,6 @@ char	**ft_insert_last_line(char **text, char *line);
 void	ft_perror_and_exit(char *error);
 void	ft_cmd1(int fd1[2], char *filename, char *cmd, char **envp);
 void 	ft_cmdn(int fd1[2], char *filename, char *cmd, char **envp);
+void 	ft_cmdi(int fd1[2], char *cmd, char **envp);
 
 #endif

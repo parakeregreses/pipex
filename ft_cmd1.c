@@ -1,15 +1,26 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_cmd1.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/15 18:01:29 by jlaine-b          #+#    #+#             */
+/*   Updated: 2025/01/15 18:01:31 by jlaine-b         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "pipex.h"
 #include <stdio.h>
 
-void ft_cmd1(int fd1[2], char *filename, char *cmd, char **envp)
+void	ft_cmd1(int fd1[2], char *filename, char *cmd, char **envp)
 {
-	pid_t  pid;
-
+	pid_t	pid;
 	char	**arguments;
 	char	*path;
 
 	pid = fork();
-	if (pid == 0) 
+	if (pid == 0)
 	{
 		dup2(fd1[1], 1); //on "redirigie" la sortie standart dans notre pipe. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe1.
 		close(fd1[0]);
@@ -22,8 +33,4 @@ void ft_cmd1(int fd1[2], char *filename, char *cmd, char **envp)
 	}
 	wait(NULL);
 	close(fd1[1]);
-	printf("le fils a fini cmd1, on a ferme le pipe1 en ecriture pour qu'il puisse etre lu dans la commande suivante\n");
-	// while (read(fd1[0], &c, 1) > 0)
-	// 	write(1, &c, 1);
-	// close(fd1[0]);
 }
