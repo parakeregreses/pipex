@@ -22,8 +22,9 @@
 #include "libft.h"
 
 int		ft_parse(int argc, char **argv);
-void	ft_begin(char **argv);
-char	*ft_filetostr(char *pathname);
-char	*ft_strjoinfree(char const *s1, char const *s2);
+// char	*ft_strjoinfree(char const *s1, char const *s2);
+char	**ft_insert_last_line(char **text, char *line);
+void	ft_perror_and_exit(char *error);
+void	ft_cmd1(int fd1[2], char *filename, char *cmd, char **envp);
 
 #endif
