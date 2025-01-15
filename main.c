@@ -11,6 +11,7 @@ int  main(int argc, char **argv, char **envp)
 	if (pipe(fd1) == -1) //on cree un pipe1 pour que execve lise
 		ft_perror_and_exit("pipe :");
 	ft_cmd1(fd1, argv[1], argv[2], envp);
+	ft_cmdn(fd1, argv[argc - 1], argv[argc - 2], envp);
 	printf("on lit dans le pipe\n");
 	while (read(fd1[0], &c, 1) > 0)
 		write(1, &c, 1);
