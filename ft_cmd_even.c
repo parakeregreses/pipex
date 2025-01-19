@@ -1,28 +1,31 @@
 #include "pipex.h"
 
-ft_cmd_even(fd1, fd2, argc, argv, envp)
+void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp)
 {
 	pid_t	pid;
 	char	**arguments;
 	char	*path;
-	int		fd_file1;
 
-	fd_file1 = open(file1, O_RDONLY);
-
+	printf("cmd = %s\n", cmd);
 	pid = fork();
 	if (pid == 0)
 	{
-		// close(0);
-		dup2(fd_file1, 0) ; // si on lit depuis l'entree standart on lira en fait dans notre fichier.
-		dup2(fd1[1], 1); //on "redirigie" la sortie standart dans notre pipe. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe1.
-		close(fd1[0]);
-		close(fd1[1]);
+		close(0);
+		close(1);
+		dup2(fd1[0], 0) ; // si on lit depuis l'entree standart on lira en fait dans notre pipe1.
+		dup2(fd2[1], 1); //on "redirigie" la sortie standart dans notre pipe2. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe2.
+		close(fd2[0]);
+		close(fd2[1]);
+		// close(fd1[0]);
+		close(fd1[1]); // on ferme pipe 1 en ecriture pour lire dessus
 		arguments = ft_split(cmd, ' ');
-		// arguments = ft_insert_last_line(arguments, file1);
 		path = ft_strjoin("/usr/bin/", arguments[0]);
-		execve(path, arguments, envp); //execve lit depuis fd=0 (file1) et met son résultat dans fd=1 (pipe).
-		ft_perror_and_exit("execve:");
+		printf("path = \n");
+		(void) envp;
+		execve(path, arguments, envp); //execve lit depuis fd=0 (pipe1) et met son résultat dans fd=1 (pipe2).
+		ft_perror_and_exit("execve even:");
 	}
 	wait(NULL);
+	printf("hello\n");
 	close(fd1[1]);
 }

@@ -16,25 +16,28 @@
 int	main(int argc, char **argv, char **envp)
 {
 	int		fd1[2];
-	// int		fd2[2];
-	// int		i;
+	int		fd2[2];
+	int		i;
 
 	if (ft_parse(argc, argv) == 0)
 		return (0);
 	if (pipe(fd1) == -1)
-		ft_perror_and_exit("pipe :");
+		ft_perror_and_exit("pipe1 :");
 	ft_cmd1(fd1, argv[1], argv[2], envp);
-	// i = 0;
-	// while (i < argc - 5)
-	// {
-	// 	if (i % 2== 0)
-	// 	{
-	// 		if (pipe(fd2) == -1)
-	// 			ft_perror_and_exit("pipe :");
-	// 		ft_cmd_even(fd1, fd2, argc, argv, envp);
-	// 	}
-	// }
-	ft_cmdn(fd1, argv[argc - 1], argv[argc - 2], envp);
-	close(fd1[0]);
+	i = 2;
+	while (i < argc - 3)
+	{
+		if (i % 2== 0)
+		{
+			if (pipe(fd2) == -1)
+				ft_perror_and_exit("pipe2 :");
+			ft_cmd_even(fd1, fd2, argv[i + 1], envp);
+		}
+		i++;
+	}
+	if (argc == 5)
+		ft_cmdn(fd1, argv[argc - 1], argv[argc - 2], envp);
+	else
+		ft_cmdn(fd2, argv[argc - 1], argv[argc - 2], envp);
 	return (0);
 }
