@@ -6,7 +6,7 @@ void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp)
 	char	**arguments;
 	char	*path;
 
-	printf("cmd = %s\n", cmd);
+	// printf("cmdi = %s\n", cmd);
 	pid = fork();
 	if (pid == 0)
 	{
@@ -27,5 +27,5 @@ void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp)
 	}
 	wait(NULL);
 	printf("hello\n");
-	close(fd1[1]);
+	close(fd2[1]);
 }

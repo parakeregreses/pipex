@@ -24,12 +24,10 @@ int	main(int argc, char **argv, char **envp)
 	if (pipe(fd1) == -1)
 		ft_perror_and_exit("pipe1 :");
 	ft_cmd1(fd1, argv[1], argv[2], envp);
-	printf("cmd1 ok\n");
-	// close(fd1[1]);
+	close(fd1[1]);
 	i = 2;
 	while (i < argc - 3)
 	{
-		printf("entree cmd%d\n", i);
 		if (i % 2== 0)
 		{
 			if (pipe(fd2) == -1)
