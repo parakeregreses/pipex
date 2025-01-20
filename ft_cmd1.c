@@ -37,5 +37,5 @@ void	ft_cmd1(int fd1[2], char *file1, char *cmd, char **envp)
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
-	// close(fd1[1]);
+	close(fd1[1]); // on ferme le fd sur lequel on a ecrit (pour lire dessus)
 }
