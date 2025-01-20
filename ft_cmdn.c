@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cmdn.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:02:04 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/01/15 18:02:10 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/01/19 22:27:21 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,11 @@ void	ft_cmdn(int fd[2], char *file2, char *cmd, char **envp)
 	int		fd_file2;
 
 	fd_file2 = open(file2, O_WRONLY);
+	printf("n\n");
 	pid = fork();
 	if (pid == 0)
 	{
+		printf("hello\n");
 		close(1);
 		close(0);
 		dup2(fd_file2, 1); //on "redirigie" la sortie standart dans notre file2. Maintenant, si on ecrit sur 1, on ecrit dans notre file2.
@@ -33,6 +35,7 @@ void	ft_cmdn(int fd[2], char *file2, char *cmd, char **envp)
 		// close(fd_file2);
 		arguments = ft_split(cmd, ' ');
 		path = ft_strjoin("/usr/bin/", arguments[0]);
+		printf("lancement execve n\n");
 		execve(path, arguments, envp); //execve lit depuis fd=0 (pipe1) et met son résultat dans fd=1, donc dans file2.
 		ft_perror_and_exit("execve n:");
 	}

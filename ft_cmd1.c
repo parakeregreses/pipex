@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cmd1.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:01:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/01/15 18:01:31 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/01/19 22:25:35 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,15 @@ void	ft_cmd1(int fd1[2], char *file1, char *cmd, char **envp)
 	char	*path;
 	int		fd_file1;
 
-	fd_file1 = open(file1, O_RDONLY);
-
 	pid = fork();
 	if (pid == 0)
 	{
+		fd_file1 = open(file1, O_RDONLY);
 		close(0);
 		close(1);
 		dup2(fd_file1, 0) ; // si on lit depuis l'entree standart on lira en fait dans notre fichier.
 		dup2(fd1[1], 1); //on "redirigie" la sortie standart dans notre pipe. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe1.
-		// close(fd1[0]);
+		close(fd1[0]); // pas besoin de lire dans ce pipe, on écrit seulement dedans.
 		// close(fd1[1]);
 		// close(fd_file1);
 		arguments = ft_split(cmd, ' ');
@@ -38,5 +37,5 @@ void	ft_cmd1(int fd1[2], char *file1, char *cmd, char **envp)
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
-	close(fd1[1]);
+	// close(fd1[1]);
 }
