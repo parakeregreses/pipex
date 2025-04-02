@@ -22,7 +22,6 @@ void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp)
 		close(fd1[1]); // on ferme pipe 1 en ecriture pour lire dessus
 		arguments = ft_split(cmd, ' ');
 		path = ft_strjoin("/usr/bin/", arguments[0]);
-		printf("path = \n");
 		(void) envp;
 		execve(path, arguments, envp); //execve lit depuis fd=0 (pipe1) et met son résultat dans fd=1 (pipe2).
 		ft_perror_and_exit("execve even:");

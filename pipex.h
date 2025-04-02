@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipex.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 10:48:56 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/01/11 10:48:58 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/04/02 19:21:40 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@
 #include <string.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-#include "libft.h"
+#include "libft/libft.h"
 
-int		ft_parse(int argc, char **argv);
+int		ft_parse(int argc, char **argv, int here_doc);
 // char	*ft_strjoinfree(char const *s1, char const *s2);
 char	**ft_insert_last_line(char **text, char *line);
 void	ft_perror_and_exit(char *error);
