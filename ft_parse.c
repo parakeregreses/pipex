@@ -12,16 +12,14 @@
 
 #include "pipex.h"
 
-int	ft_parse(int argc, char **argv, int here_doc)
+int	ft_parse(int argc, char **argv, int here_doc, char **envp)
 {
-	if (argc >= 5 + here_doc || argv != NULL)
-	{
-		if (access(argv[1],F_OK|R_OK) == 0)
-		{
-			if (access(argv[argc - 1],F_OK|W_OK|R_OK)==0)
-				return (1);
-		}
-	}
-	// printf("wrong parse\n");
-	return (0);
+	if (argv == NULL || argc < 5 + here_doc)
+		return (FALSE);
+	if (ft_isfile1(argv, here_doc) == FALSE)
+		return (FALSE);
+	if (ft_isfile2(argc, argv) == FALSE)
+		return (FALSE);
+	if (ft_parse_cmd(argc, argv, here_doc, envp) == FALSE)
+	return (TRUE);
 }

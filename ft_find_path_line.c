@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "pipex.h"
 
-int	ft_find_path_line(char **envp)
+char *ft_find_path_line(char **envp)
 {
 	int i;
 
@@ -9,8 +9,8 @@ int	ft_find_path_line(char **envp)
 	while (envp[i] != NULL)
 	{
 		if (ft_strncmp(envp[i], "PATH=", 5) == 0)
-			return(i);
+			return(envp[i]);
 		i++;
 	}
-	return (-1);
+	return (NULL);
 }

@@ -23,8 +23,14 @@ int	main(int argc, char **argv, char **envp)
 	here_doc = 0;
 	if (ft_strcmp(argv[1],"here_doc") == 0)
 		here_doc = 1;
-	if (ft_parse(argc, argv, here_doc) == 0)
+	// printf("here_doc = %d\n", here_doc);
+	if (ft_parse(argc, argv, here_doc, envp) == FALSE)
+	{
+		printf("wrong parse\n");
 		return (0);
+	}
+	printf("correct parse\n");
+	return (0);
 	if (pipe(fd1) == -1)
 		ft_perror_and_exit("pipe1");
 	ft_cmd1(fd1, argv[1], argv[2], envp);

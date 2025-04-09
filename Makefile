@@ -4,6 +4,10 @@ main.c\
 ft_cmd_even.c\
 ft_cmdn.c\
 ft_perror_and_exit.c\
+ft_isfile1.c\
+ft_isfile2.c\
+ft_parse_cmd.c\
+ft_find_path_line.c\
 
 OBJS = $(SRCS:.c=.o)
 
