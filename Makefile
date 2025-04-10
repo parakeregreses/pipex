@@ -7,7 +7,8 @@ ft_perror_and_exit.c\
 ft_isfile1.c\
 ft_isfile2.c\
 ft_parse_cmd.c\
-ft_find_path_line.c\
+ft_findpathline.c\
+ft_ispathcmd.c\
 
 OBJS = $(SRCS:.c=.o)
 
@@ -33,7 +34,7 @@ bonus : $(NAME)
 .c.o:
 	$(CC) $(FLAGS) -c $< -o $(<:.c=.o)
 
-$(NAME) : $(OBJS) $(INCLUDE) $(LIBRARY)
+$(NAME) : $(OBJS) $(LIBRARY)
 	$(CC) $(FLAGS) $(OBJS) $(LIBRARY) -o $(NAME)
 
 $(LIBRARY) :

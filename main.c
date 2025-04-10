@@ -19,14 +19,16 @@ int	main(int argc, char **argv, char **envp)
 	int		fd2[2];
 	int		i;
 	int		here_doc;
+	char	**cmd;
 
 	here_doc = 0;
 	if (ft_strcmp(argv[1],"here_doc") == 0)
 		here_doc = 1;
-	// printf("here_doc = %d\n", here_doc);
-	if (ft_parse(argc, argv, here_doc, envp) == FALSE)
+	printf("here_doc = %d\n", here_doc);
+	cmd = ft_parse(argc, argv, here_doc, envp);
+	if (cmd == NULL)
 	{
-		printf("wrong parse\n");
+		printf("main wrong parse\n");
 		return (0);
 	}
 	printf("correct parse\n");
