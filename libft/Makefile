@@ -57,7 +57,8 @@ ft_chose_printf.c\
 ft_print_char.c\
 ft_print_lowhex.c\
 ft_print_str.c\
-ft_print_uphex.c
+ft_print_uphex.c\
+ft_firstword.c\
 
 OBJS = $(SRCS:.c=.o)
 

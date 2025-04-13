@@ -13,30 +13,33 @@ char *ft_findpathline(char **envp)
 	}
 	return (NULL);
 }
-char	**ft_findpath(char **envp)
+char	**ft_splitpaths(char **envp)
 {
 	char	*pathline;
-	char	**path
+	char	**paths;
 
 	pathline = ft_findpathline(envp);
 	if (pathline == NULL)
 		return (NULL);
-	
 	paths = ft_split(pathline, ':');
+	return (paths);
 }
+
 char *ft_ispathcmd(char *cmd, char **envp)
 {
 	char	**paths;
 	char	*path;
 	char	*cmdi;
+	char	*simple_cmd;
 	int		i;
 
 	i = 0;
-	paths = ft_findpath(envp);
+	paths = ft_splitpaths(envp);
 	while (paths[i] != NULL)
 	{
 		path = ft_strjoin(paths[i], "/");
-		cmdi = ft_strjoin(path, cmd);
+		simple_cmd = ft_firstword(cmd, ' ');
+		cmdi = ft_strjoin(path, simple_cmd);
 		free(path);
 		printf("cmdi = %s\n", cmdi);
 		printf("access = %d, %d\n", access(cmdi, F_OK), access("/usr/bin/grep", F_OK));

@@ -3,9 +3,11 @@
 char	**ft_parse_cmd(int argc, char **argv, int here_doc, char **envp)
 {
 	int		i;
+	int		n_command;
 	char	**commands;
 
-	commands = malloc(sizeof(char *) * (argc - 3 - here_doc + 1));
+	n_command = argc - 3 - here_doc;
+	commands = malloc(sizeof(char *) * (n_command + 1));
 	i = 2 + here_doc;
 	while (i < argc - 1)
 	{
