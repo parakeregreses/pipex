@@ -1,18 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_ispathcmd.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/14 17:48:02 by jlaineb           #+#    #+#             */
+/*   Updated: 2025/04/14 18:29:32 by jlaineb          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "pipex.h"
 
-char *ft_findpathline(char **envp)
+char	*ft_findpathline(char **envp)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (envp[i] != NULL)
 	{
 		if (ft_strncmp(envp[i], "PATH=", 5) == 0)
-			return(envp[i]);
+			return (envp[i]);
 		i++;
 	}
 	return (NULL);
 }
+
 char	**ft_splitpaths(char **envp)
 {
 	char	*pathline;
@@ -25,7 +38,7 @@ char	**ft_splitpaths(char **envp)
 	return (paths);
 }
 
-char *ft_ispathcmd(char *cmd, char **envp)
+char	*ft_ispathcmd(char *cmd, char **envp)
 {
 	char	**paths;
 	char	*path;
@@ -41,14 +54,13 @@ char *ft_ispathcmd(char *cmd, char **envp)
 		simple_cmd = ft_firstword(cmd, ' ');
 		cmdi = ft_strjoin(path, simple_cmd);
 		free(path);
-		printf("cmdi = %s\n", cmdi);
-		printf("access = %d, %d\n", access(cmdi, F_OK), access("/usr/bin/grep", F_OK));
-		if (access(cmdi,F_OK) == 0)
+		if (access(cmdi, F_OK) == 0)
 		{
 			ft_free_tab((void **)paths);
 			return (cmdi);
 		}
 		i++;
 	}
+	ft_printf("command not found: %s", simple_cmd);
 	return (NULL);
 }

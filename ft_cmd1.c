@@ -6,12 +6,11 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:01:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/01/19 22:25:35 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/14 18:33:55 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
-#include <stdio.h>
 
 void	ft_cmd1(int fd1[2], char *file1, char *cmd, char **envp)
 {

@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:03:22 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/13 20:55:29 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/14 17:32:21 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,7 @@ int	main(int argc, char **argv, char **envp)
 	// printf("here_doc = %d\n", here_doc);
 	cmd = ft_parse(argc, argv, here_doc, envp);
 	if (cmd == NULL)
-	{
-		printf("main wrong parse\n");
 		return (0);
-	}
-	printf("correct parse\n");
-	return (0);
 	if (pipe(fd1) == -1)
 		ft_perror_and_exit("pipe1");
 	ft_cmd1(fd1, argv[1], argv[2], envp);
