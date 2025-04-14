@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/01/16 23:48:23 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:47:04 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,5 +88,6 @@ int		ft_print_int(int nb);
 int		ft_print_udec(unsigned int nb);
 int		ft_print_lowhex(unsigned int nb);
 int		ft_print_uphex(unsigned int nb);
+char	*ft_firstword(char *str, char c);
 
 #endif

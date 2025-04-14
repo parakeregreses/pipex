@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 10:48:00 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/14 17:47:42 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/14 19:11:32 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ char	**ft_parse(int argc, char **argv, int here_doc, char **envp)
 		ft_printf("%s: No such file or directory", argv[1]);
 		return (NULL);
 	}
-	commands = ft_parse_cmd(argc, argv, here_doc, envp);
+	commands = ft_parsecmd(argc, argv, here_doc, envp);
 	return (commands);
 }

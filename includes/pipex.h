@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 10:48:56 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/02 19:21:40 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/14 19:27:55 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <stdbool.h>
-#include "libft/libft.h"
+#include "libft.h"
 
 char	**ft_parse(int argc, char **argv, int here_doc, char **envp);
 // char	*ft_strjoinfree(char const *s1, char const *s2);
@@ -32,7 +32,7 @@ void 	ft_cmdi(int fd1[2], char *cmd, char **envp);
 void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp);
 int		ft_isfile1(char **argv, int here_doc);
 int		ft_isfile2(int argc, char **argv);
-char	**ft_parse_cmd(int argc, char **argv, int here_doc, char **envp);
+char	**ft_parsecmd(int argc, char **argv, int here_doc, char **envp);
 char 	*ft_findpathline(char **envp);
 char 	*ft_ispathcmd(char *cmd, char **envp);
 

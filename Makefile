@@ -1,19 +1,18 @@
 SRCS = ft_cmd1.c\
-ft_parse.c\
+parsing/ft_parse.c\
 main.c\
 ft_cmd_even.c\
 ft_cmdn.c\
 ft_perror_and_exit.c\
-ft_isfile1.c\
-ft_isfile2.c\
-ft_parse_cmd.c\
-ft_findpathline.c\
-ft_ispathcmd.c\
+parsing/ft_isfile1.c\
+parsing/ft_isfile2.c\
+parsing/ft_parsecmd.c\
+parsing/ft_findpathline.c\
+parsing/ft_ispathcmd.c\
 
 OBJS = $(SRCS:.c=.o)
 
-INCLUDE = pipex.h\
-libft/libft.h
+INCLUDE = includes
 
 NAME = pipex
 
@@ -25,7 +24,7 @@ MAKELIB = make $(LIBDIR)
 
 CC = cc
 
-FLAGS = -Wall -Wextra -Werror
+FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
 
 all : $(NAME)
 

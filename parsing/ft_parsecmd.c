@@ -1,6 +1,6 @@
 #include "pipex.h"
 
-char	**ft_parse_cmd(int argc, char **argv, int here_doc, char **envp)
+char	**ft_parsecmd(int argc, char **argv, int here_doc, char **envp)
 {
 	int		i;
 	int		n_command;
