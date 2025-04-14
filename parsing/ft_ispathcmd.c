@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 17:48:02 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/14 18:29:32 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/14 21:07:41 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,14 +53,18 @@ char	*ft_ispathcmd(char *cmd, char **envp)
 		path = ft_strjoin(paths[i], "/");
 		simple_cmd = ft_firstword(cmd, ' ');
 		cmdi = ft_strjoin(path, simple_cmd);
+		free(simple_cmd);
 		free(path);
 		if (access(cmdi, F_OK) == 0)
 		{
+			// free(cmdi);
+			cmdi = ft_strdup(paths[i]);
 			ft_free_tab((void **)paths);
 			return (cmdi);
 		}
 		i++;
 	}
+	ft_free_tab((void **)paths);
 	ft_printf("command not found: %s", simple_cmd);
 	return (NULL);
 }

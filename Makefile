@@ -1,4 +1,6 @@
-SRCS = ft_cmd1.c\
+SRCS = \
+ft_initializeheredoc.c\
+ft_cmd1.c\
 parsing/ft_parse.c\
 main.c\
 ft_cmd_even.c\
@@ -7,7 +9,6 @@ ft_perror_and_exit.c\
 parsing/ft_isfile1.c\
 parsing/ft_isfile2.c\
 parsing/ft_parsecmd.c\
-parsing/ft_findpathline.c\
 parsing/ft_ispathcmd.c\
 
 OBJS = $(SRCS:.c=.o)

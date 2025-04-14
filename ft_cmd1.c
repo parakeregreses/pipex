@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:01:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/14 18:33:55 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/14 19:51:26 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	ft_cmd1(int fd1[2], char *file1, char *cmd, char **envp)
 		fd_file1 = open(file1, O_RDONLY);
 		close(0);
 		close(1);
-		dup2(fd_file1, 0) ; // si on lit depuis l'entree standart on lira en fait dans notre fichier.
+		dup2(fd_file1, 0); // si on lit depuis l'entree standart on lira en fait dans notre fichier.
 		dup2(fd1[1], 1); //on "redirigie" la sortie standart dans notre pipe. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe1.
 		close(fd1[0]); // pas besoin de lire dans ce pipe, on écrit seulement dedans.
 		// close(fd1[1]);

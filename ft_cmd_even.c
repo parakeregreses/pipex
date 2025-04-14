@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_cmd_even.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/14 19:52:25 by jlaineb           #+#    #+#             */
+/*   Updated: 2025/04/14 19:52:26 by jlaineb          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "pipex.h"
 
 void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp)
@@ -12,7 +24,7 @@ void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp)
 	{
 		close(0);
 		close(1);
-		dup2(fd1[0], 0) ; // si on lit depuis l'entree standart on lira en fait dans notre pipe1.
+		dup2(fd1[0], 0); // si on lit depuis l'entree standart on lira en fait dans notre pipe1.
 		dup2(fd2[1], 1); //on "redirigie" la sortie standart dans notre pipe2. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe2.
 		if (close(fd2[0]) == -1)
 			ft_perror_and_exit("close fd2[0]");
