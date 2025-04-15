@@ -3,7 +3,8 @@ ft_initializeheredoc.c\
 ft_cmd1.c\
 parsing/ft_parse.c\
 main.c\
-ft_cmd_even.c\
+ft_pipex.c\
+ft_cmd.c\
 ft_cmdn.c\
 ft_perror_and_exit.c\
 parsing/ft_isfile1.c\

@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 10:48:56 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/15 12:36:39 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 17:43:06 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,19 +26,25 @@ int		ft_initializeheredoc(char *firstarg);
 char	**ft_parse(int argc, char **argv, int here_doc, char **envp);
 char	**ft_insert_last_line(char **text, char *line);
 void	ft_perror_and_exit(char *error);
-void	ft_cmd1(int fd1[2], char *filename, char *cmd, char **envp);
-void	ft_cmdn(int fd1[2], char *filename, char *cmd, char **envp);
-void	ft_cmdi(int fd1[2], char *cmd, char **envp);
-void	ft_cmd_even(int fd1[2], int fd2[2], char *cmd, char **envp);
+void	ft_cmd1(int fd1[2], char *filename, char *cmd, char **envp, char **cmd_paths);
+void	ft_cmdn(int fd1[2], char *filename, char *cmd, char **envp,  char *cmd_paths);
+void	ft_cmd(int fd1[2], int fd2[2], char *cmd, char **envp, char *cmd_paths);
 int		ft_isfile1(char **argv, int here_doc);
 int		ft_isfile2(int argc, char **argv);
 char	**ft_parsecmd(int argc, char **argv, int here_doc, char **envp);
 char	*ft_iscmd(char *cmd, char **envp);
+void	ft_pipex(char ***cmd, int here_doc, int argc, char **argv, char **envp);
 
 enum e_booleen
 {
 	FALSE=0,
 	TRUE=1
+};
+
+enum e_pipe
+{
+	IN=0,
+	OUT=1
 };
 
 #endif

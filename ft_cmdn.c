@@ -6,18 +6,17 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:02:04 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/01/19 22:27:21 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 17:43:34 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
 #include <stdio.h>
 
-void	ft_cmdn(int fd[2], char *file2, char *cmd, char **envp)
+void	ft_cmdn(int fd[2], char *file2, char *cmd, char **envp, char *cmd_paths)
 {
 	pid_t	pid;
 	char	**arguments;
-	char	*path;
 	int		fd_file2;
 
 	pid = fork();
@@ -32,8 +31,7 @@ void	ft_cmdn(int fd[2], char *file2, char *cmd, char **envp)
 		// close(fd1[0]);
 		// close(fd_file2);
 		arguments = ft_split(cmd, ' ');
-		path = ft_strjoin("/usr/bin/", arguments[0]);
-		execve(path, arguments, envp); //execve lit depuis fd=0 (pipe1) et met son résultat dans fd=1, donc dans file2.
+		execve(cmd_paths, arguments, envp); //execve lit depuis fd=0 (pipe1) et met son résultat dans fd=1, donc dans file2.
 		ft_perror_and_exit("execve n:");
 	}
 	wait(NULL);
