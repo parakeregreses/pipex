@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 13:01:43 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/15 17:42:36 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 18:44:49 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	ft_pipex(char ***cmd_paths_adr, int here_doc, int argc, char **argv, char *
 		i++;
 	}
 	if (i % 2 == 0)
-		ft_cmdn(fd1, argv[argc - 1], argv[argc - 2], envp, cmd_paths[i - 1]);
+		ft_cmdn(fd1, argv[argc - 1], argv[argc - 2], envp, cmd_paths[i - 1], here_doc);
 	else
-		ft_cmdn(fd2, argv[argc - 1], argv[argc - 2], envp, cmd_paths[i - 1]);
+		ft_cmdn(fd2, argv[argc - 1], argv[argc - 2], envp, cmd_paths[i - 1], here_doc);
 }

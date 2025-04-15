@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 17:48:02 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/15 14:59:43 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 18:56:23 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ char	**ft_splitpaths(char **envp)
 char	*ft_iscmd(char *cmd, char **envp)
 {
 	char	**paths;
-	char	*path;
+	char	*pathwithslash;
 	char	*cmdi;
 	char	*simple_cmd;
 	int		i;
@@ -50,19 +50,17 @@ char	*ft_iscmd(char *cmd, char **envp)
 	paths = ft_splitpaths(envp);
 	while (paths[i] != NULL)
 	{
-		path = ft_strjoin(paths[i], "/");
+		pathwithslash = ft_strjoin(paths[i++], "/");
 		simple_cmd = ft_firstword(cmd, ' ');
-		cmdi = ft_strjoin(path, simple_cmd);
+		cmdi = ft_strjoin(pathwithslash, simple_cmd);
+		free(pathwithslash);
 		free(simple_cmd);
 		if (access(cmdi, F_OK) == 0)
 		{
-			free(path);
 			ft_free_tab((void **)paths);
 			return (cmdi);
 		}
-		free(path);
 		free(cmdi);
-		i++;
 	}
 	ft_free_tab((void **)paths);
 	ft_printf("command not found: %s", simple_cmd);
