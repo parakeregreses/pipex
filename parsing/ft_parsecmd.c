@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 19:46:05 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/14 19:46:06 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 12:35:43 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	**ft_parsecmd(int argc, char **argv, int here_doc, char **envp)
 	i = 2 + here_doc;
 	while (i < argc - 1)
 	{
-		commands[i - 2 - here_doc] = ft_ispathcmd(argv[i], envp);
+		commands[i - 2 - here_doc] = ft_iscmd(argv[i], envp);
 		if (commands[i - 2 - here_doc] == NULL)
 		{
 			ft_free_tab((void **)commands);

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_ispathcmd.c                                     :+:      :+:    :+:   */
+/*   ft_iscmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 17:48:02 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/14 21:07:41 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 12:50:05 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,11 @@ char	**ft_splitpaths(char **envp)
 	pathline = ft_findpathline(envp);
 	if (pathline == NULL)
 		return (NULL);
-	paths = ft_split(pathline, ':');
+	paths = ft_split(pathline + 5, ':');
 	return (paths);
 }
 
-char	*ft_ispathcmd(char *cmd, char **envp)
+char	*ft_iscmd(char *cmd, char **envp)
 {
 	char	**paths;
 	char	*path;
@@ -57,11 +57,12 @@ char	*ft_ispathcmd(char *cmd, char **envp)
 		free(path);
 		if (access(cmdi, F_OK) == 0)
 		{
-			// free(cmdi);
+			free(cmdi);
 			cmdi = ft_strdup(paths[i]);
 			ft_free_tab((void **)paths);
 			return (cmdi);
 		}
+		free(cmdi);
 		i++;
 	}
 	ft_free_tab((void **)paths);
