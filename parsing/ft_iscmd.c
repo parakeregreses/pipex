@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 17:48:02 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/15 18:56:23 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 19:02:31 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ char	*ft_iscmd(char *cmd, char **envp)
 		cmdi = ft_strjoin(pathwithslash, simple_cmd);
 		free(pathwithslash);
 		free(simple_cmd);
-		if (access(cmdi, F_OK) == 0)
+		if (access(cmdi, F_OK | X_OK) == 0)
 		{
 			ft_free_tab((void **)paths);
 			return (cmdi);

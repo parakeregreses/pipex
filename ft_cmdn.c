@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:02:04 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/15 18:45:58 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 19:18:47 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ void	ft_cmdn(int fd[2], char *file2, char *cmd, char **envp, char *cmd_paths, in
 	char	**arguments;
 	int		fd_file2;
 
-	here_doc = 1;
 	pid = fork();
 	if (pid == 0)
 	{
@@ -27,6 +26,11 @@ void	ft_cmdn(int fd[2], char *file2, char *cmd, char **envp, char *cmd_paths, in
 			fd_file2 = open(file2, O_WRONLY | O_APPEND | O_CREAT,  0666);
 		else
 			fd_file2 = open(file2, O_WRONLY | O_TRUNC | O_CREAT,  0666);
+		if (fd_file2 == -1)
+		{
+			ft_printf("unable to open %s\n", file2);
+			return ;
+		}
 		close(1);
 		close(0);
 		dup2(fd_file2, 1); //on "redirigie" la sortie standart dans notre file2. Maintenant, si on ecrit sur 1, on ecrit dans notre file2.
