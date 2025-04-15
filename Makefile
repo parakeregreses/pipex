@@ -1,6 +1,7 @@
 SRCS = \
 ft_initializeheredoc.c\
 ft_cmd1.c\
+ft_cmd1heredoc.c\
 parsing/ft_parse.c\
 main.c\
 ft_pipex.c\

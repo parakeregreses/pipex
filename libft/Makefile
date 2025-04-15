@@ -59,10 +59,13 @@ ft_print_lowhex.c\
 ft_print_str.c\
 ft_print_uphex.c\
 ft_firstword.c\
+get_next_line.c\
+get_next_line_utils.c\
 
 OBJS = $(SRCS:.c=.o)
 
-INCLUDE = libft.h
+INCLUDE = libft.h\
+get_next_line.h
 
 COMP = cc -Wall -Wextra -Werror
 

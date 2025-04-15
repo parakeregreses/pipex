@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/13 21:47:04 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/15 22:27:16 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,18 @@ typedef struct s_list
 	struct s_list	*next;
 }					t_list;
 
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1024
+# endif
+
+char	*get_next_line(int fd);
+int		find_newline(char *s);
+size_t	ft_strlen(const char *s);
+char	*ft_fill_new_buffer(size_t len, char *str, char *buffer);
+ssize_t	ft_read(char **adr_str, int fd);
+char	*ft_initptr(char *rest);
+char	*ft_line(char	**adr_str);
+int		ft_index(char *s);
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isalnum(int c);
@@ -88,6 +100,5 @@ int		ft_print_int(int nb);
 int		ft_print_udec(unsigned int nb);
 int		ft_print_lowhex(unsigned int nb);
 int		ft_print_uphex(unsigned int nb);
-char	*ft_firstword(char *str, char c);
 
 #endif
