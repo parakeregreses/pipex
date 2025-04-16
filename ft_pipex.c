@@ -32,6 +32,13 @@ t_fds	ft_structfd(int fd1[2],int fd2[2])
 	return (fds);
 }
 
+void	ft_cmdnchoice(t_fds fds, t_arg arg, char ***cmd, int i)
+{
+	if (i % 2 == 0)
+		ft_cmdn(fds.fd1, arg.argv[arg.argc - 1], arg.argv[arg.argc - 2], arg.envp, (*cmd)[i - 1], arg.here_doc);
+	else
+		ft_cmdn(fds.fd2, arg.argv[arg.argc - 1], arg.argv[arg.argc - 2], arg.envp, (*cmd)[i - 1], arg.here_doc);
+}
 void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 {
 	int		fd2[2];
@@ -57,10 +64,7 @@ void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 		}
 		i++;
 	}
-	if (i % 2 == 0)
-		ft_cmdn(fd1, arg.argv[arg.argc - 1], arg.argv[arg.argc - 2], arg.envp, (*cmd)[i - 1], arg.here_doc);
-	else
-		ft_cmdn(fd2, arg.argv[arg.argc - 1], arg.argv[arg.argc - 2], arg.envp, (*cmd)[i - 1], arg.here_doc);
+	ft_cmdnchoice(fds, arg, cmd, i);
 }
 
 void	ft_pipex(char ***cmd_paths_adr, t_arg arg)
