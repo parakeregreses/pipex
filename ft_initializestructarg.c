@@ -19,6 +19,6 @@ t_arg	ft_initializestructarg(int argc, char **argv, char **envp, int here_doc)
 	arg.argc = argc;
 	arg.argv = argv;
 	arg.envp = envp;
-	arg.here_doc = here_doc;
+	arg.hd = here_doc;
 	return (arg);
 }

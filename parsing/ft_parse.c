@@ -16,13 +16,13 @@ char	**ft_parse(t_arg arg)
 {
 	char	**commands;
 
-	if (arg.argv == NULL || arg.argc < 5 + arg.here_doc)
+	if (arg.argv == NULL || arg.argc < 5 + arg.hd)
 	{
 		ft_printf("arguments should be such as file1 cmd1 cmd2 file2\n");
 		return (NULL);
 	}
-	if (ft_isfile1(arg.argv[1], arg.here_doc) == FALSE)
+	if (ft_isfile1(arg.argv[1], arg.hd) == FALSE)
 		return (NULL);
-	commands = ft_parsecmd(arg, arg.here_doc);
+	commands = ft_parsecmd(arg, arg.hd);
 	return (commands);
 }
