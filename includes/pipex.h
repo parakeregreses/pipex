@@ -27,11 +27,18 @@ typedef struct s_arg
 	int		argc;
 	char	**argv;
 	char	**envp;
+	int		here_doc;
 }			t_arg;
 
+typedef struct s_fds
+{
+	int	*fd1;
+	int	*fd2;
+}			t_fds;
+
 int		ft_initializeheredoc(char *firstarg);
-t_arg	ft_initializestructarg(int argc, char **argv, char **envp);
-char	**ft_parse(t_arg arg, int here_doc);
+t_arg	ft_initializestructarg(int c, char **v, char **e, int hd);
+char	**ft_parse(t_arg arg);
 int		ft_isfile1(char *file1, int here_doc);
 char	**ft_parsecmd(t_arg arg, int here_doc);
 char	*ft_iscmd(char *cmd, char **envp);
@@ -39,8 +46,8 @@ void	ft_cmd1simple(int fd1[2], t_arg arg, char **cmd_paths);
 void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths);
 int		ft_heredoc(char *limiter);
 void	ft_cmdn(int fd1[2], char *filename, char *cmd, char **envp, char *cmd_paths, int here_doc);
-void	ft_cmd(int fd1[2], int fd2[2], char *cmd, char **envp, char *cmd_paths);
-void	ft_pipex(char ***cmd, int here_doc,  t_arg arg);
+void	ft_cmd(t_fds fds, char *cmd, char **envp, char *cmd_paths);
+void	ft_pipex(char ***cmd, t_arg arg);
 void	ft_perror_and_exit(char *error);
 
 enum e_booleen

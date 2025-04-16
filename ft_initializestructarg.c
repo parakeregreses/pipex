@@ -12,12 +12,13 @@
 
 #include "pipex.h"
 
-t_arg	ft_initializestructarg(int argc, char **argv, char **envp)
+t_arg	ft_initializestructarg(int argc, char **argv, char **envp, int here_doc)
 {
 	t_arg	arg;
 
 	arg.argc = argc;
 	arg.argv = argv;
 	arg.envp = envp;
+	arg.here_doc = here_doc;
 	return (arg);
 }

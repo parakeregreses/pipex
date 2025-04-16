@@ -20,11 +20,11 @@ int	main(int argc, char **argv, char **envp)
 	t_arg	arg;
 
 	here_doc = ft_initializeheredoc(argv[1]);
-	arg = ft_initializestructarg(argc, argv, envp);
-	cmd_paths = ft_parse(arg, here_doc);
+	arg = ft_initializestructarg(argc, argv, envp, here_doc);
+	cmd_paths = ft_parse(arg);
 	if (cmd_paths == NULL)
 		return (0);
-	ft_pipex(&cmd_paths, here_doc, arg);
+	ft_pipex(&cmd_paths, arg);
 	ft_free_tab((void *)cmd_paths);
 	return (0);
 }
