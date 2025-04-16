@@ -37,6 +37,8 @@ int	ft_heredoc(char *limiter)
 	i = 0;
 	tempfilename = ft_tempfile();
 	fd_tempfile = open(tempfilename, O_RDWR | O_CREAT, 0666);
+	if (fd_tempfile == -1)
+		ft_perror_and_exit("cmd1");
 	line = get_next_line(1);
 	while (ft_strnstr(line, limiter, ft_strlen(line)) == NULL)
 	{

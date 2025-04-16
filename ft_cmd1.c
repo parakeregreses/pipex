@@ -22,17 +22,21 @@ void	ft_cmd1(int fd1[2], char *file1, char *command, char **envp, char **cmd_pat
 	if (pid == 0)
 	{
 		fd_file1 = open(file1, O_RDONLY);
-		close(0);
-		close(1);
-		dup2(fd_file1, 0); // si on lit depuis l'entree standart on lira en fait dans notre fichier.
-		dup2(fd1[OUT], 1); //on "redirigie" la sortie standart dans notre pipe. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe1.
-		close(fd1[IN]); // pas besoin de lire dans ce pipe, on écrit seulement dedans.
-		// close(fd1[1]);
-		// close(fd_file1);
+		if (fd_file1 == -1)
+			ft_perror_and_exit("cmd1");
+		if (close(0) == -1)
+			ft_perror_and_exit("close(0)");
+		if (close(1) == -1)
+			ft_perror_and_exit("close(1)");
+		dup2(fd_file1, 0);
+		dup2(fd1[OUT], 1);
+		if (close(fd1[IN]) == -1)
+			ft_perror_and_exit("close(fd1[IN])");	
 		arguments = ft_split(command, ' ');
-		execve(cmd_paths[0], arguments, envp); //execve lit depuis fd=0 (file1) et met son résultat dans fd=1 (pipe).
+		execve(cmd_paths[0], arguments, envp);
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
-	close(fd1[1]); // on ferme le fd sur lequel on a ecrit (pour lire dessus)
+	if (close(fd1[OUT]) == -1)
+		ft_perror_and_exit("close(fd1[OUT])");
 }

@@ -100,5 +100,6 @@ int		ft_print_int(int nb);
 int		ft_print_udec(unsigned int nb);
 int		ft_print_lowhex(unsigned int nb);
 int		ft_print_uphex(unsigned int nb);
+char	*ft_firstword(char *str, char c);
 
 #endif

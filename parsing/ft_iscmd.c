@@ -38,16 +38,14 @@ char	**ft_splitpaths(char **envp)
 	return (paths);
 }
 
-char	*ft_iscmd(char *cmd, char **envp)
+char	*ft_findpathforeachcommand(char **paths, char *cmd)
 {
-	char	**paths;
-	char	*pathwithslash;
-	char	*cmdi;
-	char	*simple_cmd;
 	int		i;
+	char	*pathwithslash;
+	char	*simple_cmd;
+	char	*cmdi;
 
 	i = 0;
-	paths = ft_splitpaths(envp);
 	while (paths[i] != NULL)
 	{
 		pathwithslash = ft_strjoin(paths[i++], "/");
@@ -63,6 +61,20 @@ char	*ft_iscmd(char *cmd, char **envp)
 		free(cmdi);
 	}
 	ft_free_tab((void **)paths);
-	ft_printf("command not found: %s", simple_cmd);
+	ft_printf("command not found: %s\n", simple_cmd);
 	return (NULL);
+}
+
+char	*ft_iscmd(char *cmd, char **envp)
+{
+	char	**paths;
+
+	paths = ft_splitpaths(envp);
+	if (paths == NULL)
+	{
+		ft_printf("no environnement variable PATH\n");
+		return (NULL);
+	}
+	else
+		return (ft_findpathforeachcommand(paths, cmd));
 }

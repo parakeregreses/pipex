@@ -24,9 +24,9 @@ void	ft_pipex(char ***cmd_paths_adr, int here_doc, int argc, char **argv, char *
 	if (pipe(fd1) == -1)
 		ft_perror_and_exit("pipe1");
 	if (here_doc == 0)
-		ft_cmd1(fd1, argv[2], argv[3], envp, cmd_paths);
+		ft_cmd1(fd1, argv[1], argv[2], envp, cmd_paths);
 	else
-		ft_cmd1heredoc(fd1, argv[1], argv[2], envp, cmd_paths);
+		return ;//ft_cmd1heredoc(fd1, argv[1], argv[2], envp, cmd_paths);
 	i = 2;
 	while (i < argc - 3)
 	{

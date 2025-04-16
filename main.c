@@ -17,9 +17,11 @@ int	main(int argc, char **argv, char **envp)
 {
 	int		here_doc;
 	char	**cmd_paths;
+	t_arg	arg;
 
 	here_doc = ft_initializeheredoc(argv[1]);
-	cmd_paths = ft_parse(argc, argv, here_doc, envp);
+	arg = ft_initializestructarg(argc, argv, envp);
+	cmd_paths = ft_parse(arg, here_doc);
 	if (cmd_paths == NULL)
 		return (0);
 	ft_pipex(&cmd_paths, here_doc, argc, argv, envp);

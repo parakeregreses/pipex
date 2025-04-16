@@ -12,20 +12,17 @@
 
 #include "pipex.h"
 
-char	**ft_parse(int argc, char **argv, int here_doc, char **envp)
+char	**ft_parse(t_arg arg, int here_doc)
 {
 	char	**commands;
 
-	if (argv == NULL || argc < 5 + here_doc)
+	if (arg.argv == NULL || arg.argc < 5 + here_doc)
 	{
 		ft_printf("arguments should be such as file1 cmd1 cmd2 file2\n");
 		return (NULL);
 	}
-	if (ft_isfile1(argv, here_doc) == FALSE)
-	{
-		ft_printf("%s: No such file or directory", argv[1]);
+	if (ft_isfile1(arg.argv[1], here_doc) == FALSE)
 		return (NULL);
-	}
-	commands = ft_parsecmd(argc, argv, here_doc, envp);
+	commands = ft_parsecmd(arg, here_doc);
 	return (commands);
 }

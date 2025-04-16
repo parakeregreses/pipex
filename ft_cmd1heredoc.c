@@ -49,17 +49,14 @@ void	ft_cmd1heredoc(int fd1[2], char *limiter, char *command, char **envp, char 
 	{
 		fd_file1 = open(tempfile, O_RDONLY | O_CREAT,  0666);
 		close(0);
-		// close(1);
-		dup2(fd_file1, 0); // si on lit depuis l'entree standart on lira en fait dans notre fichier.
-		dup2(fd1[OUT], 1); //on "redirigie" la sortie standart dans notre pipe. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe1.
-		close(fd1[IN]); // pas besoin de lire dans ce pipe, on écrit seulement dedans.
-		// close(fd1[1]);
-		// close(fd_file1);
+		dup2(fd_file1, 0);
+		dup2(fd1[OUT], 1);
+		close(fd1[IN]);
 		arguments = ft_split(command, ' ');
-		execve(cmd_paths[0], arguments, envp); //execve lit depuis fd=0 (file1) et met son résultat dans fd=1 (pipe).
+		execve(cmd_paths[0], arguments, envp);
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
 	free(tempfile);
-	close(fd1[1]); // on ferme le fd sur lequel on a ecrit (pour lire dessus)
+	close(fd1[1]);
 }

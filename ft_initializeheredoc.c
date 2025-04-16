@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "pipex.h"
+
 int	ft_initializeheredoc(char *firstarg)
 {
 	int	here_doc;

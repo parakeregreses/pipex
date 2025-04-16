@@ -20,21 +20,16 @@ void	ft_cmd(int fd1[2], int fd2[2], char *cmd, char **envp, char *cmd_paths)
 	pid = fork();
 	if (pid == 0)
 	{
-		close(0);
-		close(1);
-		dup2(fd1[IN], 0); // si on lit depuis l'entree standart on lira en fait dans notre pipe1.
-		dup2(fd2[OUT], 1); //on "redirigie" la sortie standart dans notre pipe2. Maintenant, si on ecrit sur fd1 = 1, on ecrit dans notre pipe2.
+		if (close(0) == -1 || close(1) == -1 || 
+			dup2(fd1[IN], 0) == -1 || dup2(fd2[OUT], 1) == -1)
+			ft_perror_and_exit("cmd");
 		if (close(fd2[IN]) == -1)
-			ft_perror_and_exit("close fd2[0]");
-		if (close(fd1[IN]) == -1)
-			ft_perror_and_exit("close fd1[0]");
-		// close(fd1[0]);
-		close(fd1[OUT]); // on ferme pipe 1 en ecriture pour lire dessus
+			ft_perror_and_exit("close fd2[IN]");
 		arguments = ft_split(cmd, ' ');
-		(void) envp;
-		execve(cmd_paths, arguments, envp); //execve lit depuis fd=0 (pipe1) et met son résultat dans fd=1 (pipe2).
+		execve(cmd_paths, arguments, envp);
 		ft_perror_and_exit("execve even:");
 	}
 	wait(NULL);
-	close(fd2[1]);
+	if (close(fd2[OUT]) == -1)
+		ft_perror_and_exit("close fd2[OUT]");
 }
