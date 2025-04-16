@@ -45,4 +45,9 @@ void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, int here_doc)
 	wait(NULL);
 	if (close(fd[IN] == -1))
 		ft_perror_and_exit("close(fd[IN])");
+	if (here_doc == 1)
+	{
+		if (close(fd_file2) == -1)
+			ft_perror_and_exit("close temp");
+	}
 }

@@ -40,7 +40,7 @@ int	ft_heredoc(char *limiter)
 	if (fd_tempfile == -1)
 		ft_perror_and_exit("cmd1");
 	line = get_next_line(1);
-	while (ft_strnstr(line, limiter, ft_strlen(line)) == NULL)
+	while (ft_strcmp(line, ft_strjoin(limiter, "\n")) != TRUE)
 	{
 		write(fd_tempfile, line, ft_strlen(line));
 		line = get_next_line(1);
