@@ -12,7 +12,7 @@
 
 #include "pipex.h"
 
-void	ft_cmd1(int fd1[2], char *file1, char *command, char **envp, char **cmd_paths)
+void	ft_cmd1simple(int fd1[2], t_arg arg, char **cmd_paths)
 {
 	pid_t	pid;
 	char	**arguments;
@@ -21,19 +21,14 @@ void	ft_cmd1(int fd1[2], char *file1, char *command, char **envp, char **cmd_pat
 	pid = fork();
 	if (pid == 0)
 	{
-		fd_file1 = open(file1, O_RDONLY);
-		if (fd_file1 == -1)
+		fd_file1 = open(arg.argv[1], O_RDONLY);
+		if (fd_file1 == -1 || close(0) == -1 || close(1) == -1
+			|| dup2(fd_file1, 0) == -1 || dup2(fd1[OUT], 1) == -1)
 			ft_perror_and_exit("cmd1");
-		if (close(0) == -1)
-			ft_perror_and_exit("close(0)");
-		if (close(1) == -1)
-			ft_perror_and_exit("close(1)");
-		dup2(fd_file1, 0);
-		dup2(fd1[OUT], 1);
 		if (close(fd1[IN]) == -1)
-			ft_perror_and_exit("close(fd1[IN])");	
-		arguments = ft_split(command, ' ');
-		execve(cmd_paths[0], arguments, envp);
+			ft_perror_and_exit("close(fd1[IN])");
+		arguments = ft_split(arg.argv[2], ' ');
+		execve(cmd_paths[0], arguments, arg.envp);
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);

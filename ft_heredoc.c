@@ -31,7 +31,7 @@ int	ft_heredoc(char *limiter)
 	char	*tempfilename;
 	char	*line;
 	int		fd_tempfile;
-	char	*small;
+	// char	*small;
 	int		i;
 
 	i = 0;
@@ -45,13 +45,8 @@ int	ft_heredoc(char *limiter)
 		write(fd_tempfile, line, ft_strlen(line));
 		line = get_next_line(1);
 	}
-	small = ft_strnstr(line, limiter, ft_strlen(line));
-	while (&(line[i]) != small)
-		write(fd_tempfile, &(line[i++]), 1);
+	// small = ft_strnstr(line, limiter, ft_strlen(line));
+	// while (&(line[i]) != small)
+	// 	write(fd_tempfile, &(line[i++]), 1);
 	return (fd_tempfile);
-}
-
-int	main(void)
-{
-	ft_heredoc("hello");
 }

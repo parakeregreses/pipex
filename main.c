@@ -24,7 +24,7 @@ int	main(int argc, char **argv, char **envp)
 	cmd_paths = ft_parse(arg, here_doc);
 	if (cmd_paths == NULL)
 		return (0);
-	ft_pipex(&cmd_paths, here_doc, argc, argv, envp);
+	ft_pipex(&cmd_paths, here_doc, arg);
 	ft_free_tab((void *)cmd_paths);
 	return (0);
 }

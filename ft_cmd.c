@@ -26,6 +26,7 @@ void	ft_cmd(int fd1[2], int fd2[2], char *cmd, char **envp, char *cmd_paths)
 		if (close(fd2[IN]) == -1)
 			ft_perror_and_exit("close fd2[IN]");
 		arguments = ft_split(cmd, ' ');
+		dprintf(2, "cmd path : %s, arg1 : %s\n", cmd_paths, arguments[0]);
 		execve(cmd_paths, arguments, envp);
 		ft_perror_and_exit("execve even:");
 	}
