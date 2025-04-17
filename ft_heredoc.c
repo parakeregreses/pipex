@@ -26,27 +26,22 @@ char	*ft_tempfile(void)
 	return (tempfilename);
 }
 
-int	ft_heredoc(char *limiter)
+int	ft_heredoc(char *limiter, char *name_file1)
 {
-	char	*tempfilename;
 	char	*line;
 	int		fd_tempfile;
-	// char	*small;
 	int		i;
 
 	i = 0;
-	tempfilename = ft_tempfile();
-	fd_tempfile = open(tempfilename, O_RDWR | O_CREAT, 0666);
+	name_file1 = ft_tempfile();
+	fd_tempfile = open(name_file1, O_RDWR | O_CREAT, 0666);
 	if (fd_tempfile == -1)
 		ft_perror_and_exit("cmd1");
 	line = get_next_line(1);
-	while (ft_strcmp(line, ft_strjoin(limiter, "\n")) != TRUE)
+	while (ft_strcmp(line, ft_strjoin(limiter, "\n")) != 0)
 	{
 		write(fd_tempfile, line, ft_strlen(line));
 		line = get_next_line(1);
 	}
-	// small = ft_strnstr(line, limiter, ft_strlen(line));
-	// while (&(line[i]) != small)
-	// 	write(fd_tempfile, &(line[i++]), 1);
 	return (fd_tempfile);
 }
