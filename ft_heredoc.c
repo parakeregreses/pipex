@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_heredoc.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 09:36:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/16 09:36:30 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/04/17 18:55:50 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,7 @@ int	ft_heredoc(char *limiter, char *name_file1)
 {
 	char	*line;
 	int		fd_tempfile;
-	int		i;
 
-	i = 0;
 	name_file1 = ft_tempfile();
 	fd_tempfile = open(name_file1, O_RDWR | O_CREAT, 0666);
 	if (fd_tempfile == -1)
