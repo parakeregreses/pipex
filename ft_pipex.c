@@ -12,7 +12,7 @@
 
 #include "pipex.h"
 
-void	ft_cmd1(int fd1[2], char ***cmd_paths_adr, t_arg arg)
+void	ft_cmd1choice(int fd1[2], char ***cmd_paths_adr, t_arg arg)
 {
 	char	**cmd_paths;
 
@@ -74,6 +74,6 @@ void	ft_pipex(char ***cmd_paths_adr, t_arg arg)
 
 	if (pipe(fd1) == -1)
 		ft_perror_and_exit("pipe1");
-	ft_cmd1(fd1, cmd_paths_adr, arg);
+	ft_cmd1choice(fd1, cmd_paths_adr, arg);
 	ft_pipex2(fd1, cmd_paths_adr, arg);
 }
