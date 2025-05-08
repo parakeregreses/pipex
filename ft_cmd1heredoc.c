@@ -21,7 +21,6 @@ void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths)
 
 	name_file1 = ft_tempfile();
 	pid = fork();
-	printf("cmd1heredoc\n");
 	if (pid == 0)
 	{
 		fd_file1 = ft_heredoc(arg.argv[2], name_file1);
@@ -36,8 +35,8 @@ void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths)
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
-	// if (unlink(name_file1) == -1)
-		// ft_perror_and_exit("unlink");
+	if (unlink(name_file1) == -1)
+		ft_perror_and_exit("unlink");
 	if (close(fd1[OUT]) == -1)
 		ft_perror_and_exit("close(fd1[OUT])");
 }

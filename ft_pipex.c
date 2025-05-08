@@ -32,14 +32,16 @@ t_fds	ft_structfd(int fd1[2], int fd2[2])
 	return (fds);
 }
 
+//we choose from which pipe we will read
 void	ft_cmdnchoice(t_fds fds, t_arg arg, char ***cmd, int i)
 {
 	if (i % 2 == 0)
-		ft_cmdn(fds.fd1, arg, (*cmd)[i - 1 - arg.hd], arg.hd);
+		ft_cmdn(fds.fd1, arg, (*cmd)[i - 1], arg.hd);
 	else
-		ft_cmdn(fds.fd2, arg, (*cmd)[i - 1 - arg.hd], arg.hd);
+		ft_cmdn(fds.fd2, arg, (*cmd)[i - 1], arg.hd);
 }
 
+// i = cmd number
 void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 {
 	int		fd2[2];
@@ -47,6 +49,7 @@ void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 	t_fds	fds;
 
 	i = 2;
+	fds = ft_structfd(fd1, fd1);
 	while (i < arg.argc - 3)
 	{
 		if (i % 2 == 0)

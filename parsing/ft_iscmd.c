@@ -61,7 +61,9 @@ char	*ft_findpathforeachcommand(char **paths, char *cmd)
 		free(cmdi);
 	}
 	ft_free_tab((void **)paths);
-	ft_printf("command not found: %s\n", simple_cmd);
+	simple_cmd = ft_firstword(cmd, ' ');
+	ft_printf("%s: command not found\n", simple_cmd);
+	free(simple_cmd);
 	return (NULL);
 }
 

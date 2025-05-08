@@ -13,6 +13,7 @@
 #include "pipex.h"
 #include <stdio.h>
 
+// cmd_paths : paths of the executable of the commands, including the executable names
 int	main(int argc, char **argv, char **envp)
 {
 	int		here_doc;
