@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 13:01:43 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/15 19:38:29 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/09 21:42:56 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,12 +49,10 @@ void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 	int		i;
 	t_fds	fds;
 
-	dprintf(2, "%d\n", fd1[OUT]);
 	i = 2;
 	fds = ft_structfd(fd1, fd1);
 	while (i < arg.argc - 3 - arg.hd)
 	{
-		dprintf(2, "boucle\n");
 		if (i % 2 == 0)
 		{
 			if (pipe(fd2) == -1)
@@ -78,10 +76,8 @@ void	ft_pipex(char ***cmd_paths_adr, t_arg arg)
 {
 	int		fd1[2];
 
-	dprintf(2, "%d\n", fd1[OUT]);
 	if (pipe(fd1) == -1)
 		ft_perror_and_exit("pipe1");
-	dprintf(2, "%d\n", fd1[OUT]);
 	ft_cmd1choice(fd1, cmd_paths_adr, arg);
 	ft_pipex2(fd1, cmd_paths_adr, arg);
 }

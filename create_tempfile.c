@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_heredoc.c                                       :+:      :+:    :+:   */
+/*   create_tempfile.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/16 09:36:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/17 18:55:50 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/09 20:53:53 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,5 +40,6 @@ int	create_tempfile(char *limiter, char *name_file1)
 		write(fd_tempfile, line, ft_strlen(line));
 		line = get_next_line(1);
 	}
+	close(fd_tempfile);
 	return (fd_tempfile);
 }

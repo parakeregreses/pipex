@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/16 13:26:16 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/01/16 00:02:56 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/09 21:44:19 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 	while ((t1[i] != '\0' || t2[i] != '\0'))
 	{
 		if (t1[i] != t2[i])
-				return (t1[i] - t2[i]);
+			return (t1[i] - t2[i]);
 		i++;
 	}
 	return (0);

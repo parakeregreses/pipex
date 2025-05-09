@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_cmd1.c                                          :+:      :+:    :+:   */
+/*   ft_cmd1simple.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:01:29 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/15 15:05:43 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/09 21:42:20 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,15 +32,6 @@ void	ft_cmd1simple(int fd1[2], t_arg arg, char **cmd_paths)
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
-	char *line;
-	close(fd1[OUT]);
-	line = get_next_line(fd1[IN]);
-	dprintf(2, "fd = %d, line = %s", fd1[IN], line);
-	while (line != NULL)
-	{
-		line = get_next_line(fd1[IN]);
-		dprintf(2, "%s", line);
-	}
-	// if (close(fd1[OUT]) == -1)
-	// 	ft_perror_and_exit("close(fd1[OUT])");
+	if (close(fd1[OUT]) == -1)
+		ft_perror_and_exit("close(fd1[OUT])");
 }
