@@ -31,7 +31,7 @@ int	create_tempfile(char *limiter, char *name_file1)
 	char	*line;
 	int		fd_tempfile;
 
-	fd_tempfile = open(name_file1, O_RDWR | O_CREAT, 0666);
+	fd_tempfile = open(name_file1, O_RDWR | O_CREAT, 00777);
 	if (fd_tempfile == -1)
 		ft_perror_and_exit("cmd1");
 	line = get_next_line(1);

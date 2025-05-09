@@ -21,15 +21,7 @@ void	ft_cmd1choice(int fd1[2], char ***cmd_paths_adr, t_arg arg)
 		ft_cmd1simple(fd1, arg, cmd_paths);
 	else
 		ft_cmd1heredoc(fd1, arg, cmd_paths);
-	// char *line;
-	// line = get_next_line(fd1[OUT]);
-	// dprintf(2, "fd = %d, line = %s\n", fd1[OUT], line);
-	// while (line != NULL)
-	// {
-	// 	line = get_next_line(fd1[OUT]);
-	// 	dprintf(2, "%s\n", line);
-	// }
-	// close(fd1[IN]);
+	close(fd1[OUT]);
 }
 
 t_fds	ft_structfd(int fd1[2], int fd2[2])

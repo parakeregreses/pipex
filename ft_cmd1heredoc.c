@@ -21,11 +21,11 @@ void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths)
 
 	name_temp = ft_tempfilename();
 	pid = fork();
-	dprintf(2, "%d\n", fd1[OUT]);
 	if (pid == 0)
 	{
 		fd_temp = create_tempfile(arg.argv[2], name_temp);
-		if (fd_temp == -1 || close(0) == -1 || close(1) == -1 || dup2(fd_temp, 0) == -1 || dup2(fd1[OUT], 1) == -1)
+		if (fd_temp == -1 || close(0) == -1 || close(1) == -1
+			|| dup2(fd_temp, 0) == -1 || dup2(fd1[OUT], 1) == -1)
 			ft_perror_and_exit("cmd1");
 		if (close(fd1[IN]) == -1)
 			ft_perror_and_exit("close(fd1[IN])");
@@ -35,9 +35,17 @@ void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths)
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
-	if (unlink(name_temp) == -1)
-		ft_perror_and_exit("unlink");
-	dprintf(2, "%d\n", fd1[OUT]);
+	char *line;
+	close(fd1[OUT]);
+	line = get_next_line(fd1[IN]);
+	dprintf(2, "fd = %d, line = %s", fd1[IN], line);
+	while (line != NULL)
+	{
+		line = get_next_line(fd1[IN]);
+		dprintf(2, "%s", line);
+	}
+	// if (unlink(name_temp) == -1)
+	// 	ft_perror_and_exit("unlink");
 	if (close(fd1[OUT]) == -1)
 		ft_perror_and_exit("close(fd1[OUT])");
 }

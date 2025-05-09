@@ -32,6 +32,15 @@ void	ft_cmd1simple(int fd1[2], t_arg arg, char **cmd_paths)
 		ft_perror_and_exit("execve 1:");
 	}
 	wait(NULL);
-	if (close(fd1[OUT]) == -1)
-		ft_perror_and_exit("close(fd1[OUT])");
+	char *line;
+	close(fd1[OUT]);
+	line = get_next_line(fd1[IN]);
+	dprintf(2, "fd = %d, line = %s", fd1[IN], line);
+	while (line != NULL)
+	{
+		line = get_next_line(fd1[IN]);
+		dprintf(2, "%s", line);
+	}
+	// if (close(fd1[OUT]) == -1)
+	// 	ft_perror_and_exit("close(fd1[OUT])");
 }
