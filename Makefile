@@ -3,7 +3,7 @@ ft_initializeheredoc.c\
 ft_initializestructarg.c\
 ft_cmd1simple.c\
 ft_cmd1heredoc.c\
-ft_heredoc.c\
+create_tempfile.c\
 parsing/ft_parse.c\
 main.c\
 ft_pipex.c\

@@ -30,10 +30,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 	while ((t1[i] != '\0' || t2[i] != '\0'))
 	{
 		if (t1[i] != t2[i])
-		{
-			if (t1[i] < t2[i])
 				return (t1[i] - t2[i]);
-		}
 		i++;
 	}
 	return (0);

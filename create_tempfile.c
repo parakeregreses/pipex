@@ -12,7 +12,7 @@
 
 #include "includes/pipex.h"
 
-char	*ft_tempfile(void)
+char	*ft_tempfilename(void)
 {
 	char	*tempfilename;
 	char	*un;
@@ -26,12 +26,11 @@ char	*ft_tempfile(void)
 	return (tempfilename);
 }
 
-int	ft_heredoc(char *limiter, char *name_file1)
+int	create_tempfile(char *limiter, char *name_file1)
 {
 	char	*line;
 	int		fd_tempfile;
 
-	name_file1 = ft_tempfile();
 	fd_tempfile = open(name_file1, O_RDWR | O_CREAT, 0666);
 	if (fd_tempfile == -1)
 		ft_perror_and_exit("cmd1");
