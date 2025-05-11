@@ -17,6 +17,9 @@ int	ft_isfile1(char *file1, int here_doc)
 	if (here_doc == TRUE)
 		return (TRUE);
 	if (access(file1, F_OK | R_OK) != 0)
-		ft_perror_and_exit(file1, NULL);
+	{
+		perror(file1);
+		return (FALSE);
+	}
 	return (TRUE);
 }

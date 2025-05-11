@@ -27,10 +27,7 @@ char	**ft_parsecmd(t_arg arg, int here_doc)
 	{
 		commands[i - 2 - here_doc] = ft_iscmd(arg.argv[i], arg.envp);
 		if (commands[i - 2 - here_doc] == NULL)
-		{
-			ft_free_tab((void **)commands);
-			return (NULL);
-		}
+			error = 1;
 		i++;
 	}
 	return (commands);

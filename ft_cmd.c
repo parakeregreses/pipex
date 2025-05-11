@@ -12,9 +12,6 @@
 
 #include "pipex.h"
 
-			// ft_cmd(fds, arg, *cmd, i);
-			// ft_cmd(fds, arg.argv[i + 1 + arg.hd], arg.envp, (cmd)[i - 1]);
-// void	ft_cmd(t_fds fds, char *cmd, char **envp, char *cmd_paths);
 void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i)
 {
 	pid_t	pid;

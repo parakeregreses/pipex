@@ -12,17 +12,42 @@
 
 #include "pipex.h"
 
-char	**ft_parse(t_arg arg)
+int	narguments(t_arg arg)
 {
-	char	**commands;
-
 	if (arg.argv == NULL || arg.argc < 5 + arg.hd)
 	{
 		ft_printf("arguments should be such as file1 cmd1 cmd2 file2\n");
-		return (NULL);
+		return (1);
 	}
+	return (0);
+}
+int	checkfile1(t_arg arg, int error)
+{
 	if (ft_isfile1(arg.argv[1], arg.hd) == FALSE)
+		error++;
+	return (error);
+}
+
+char	**ft_parse(t_arg arg)
+{
+	char	**commands;
+	int		error;
+	int		i;
+
+	error = narguments(arg);
+	error = checkfile1(arg, error);
+	commands = malloc(sizeof(char *) * (arg.argc - 2 - arg.hd));
+	if (!commands)
 		return (NULL);
-	commands = ft_parsecmd(arg, arg.hd);
-	return (commands);
+	i = 2 + arg.hd;
+	while (i < arg.argc - 1)
+	{
+		commands[i - 2 - arg.hd] = ft_iscmd(arg.argv[i], arg.envp);
+		if (commands[i - 2 - arg.hd] == NULL)
+			error++;
+		i++;
+	}
+	if (error == 0)
+		return (commands);
+	return (NULL);
 }

@@ -23,7 +23,8 @@ char	*ft_findpathline(char **envp)
 			return (envp[i]);
 		i++;
 	}
-	return (NULL);
+	return ("PATH=/home/jlaine-b/bin:/usr/local/sbin:\
+	/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin");
 }
 
 char	**ft_splitpaths(char **envp)
@@ -72,7 +73,7 @@ char	*ft_iscmd(char *cmd, char **envp)
 	char	**paths;
 
 	if (access(cmd, F_OK | X_OK) == 0)
-		return (strdup(cmd));
+		return (ft_strdup(cmd));
 	paths = ft_splitpaths(envp);
 	if (paths == NULL)
 	{

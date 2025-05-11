@@ -11,7 +11,6 @@ ft_cmd.c\
 ft_cmdn.c\
 ft_perror_and_exit.c\
 parsing/ft_isfile1.c\
-parsing/ft_parsecmd.c\
 parsing/ft_iscmd.c\
 
 OBJS = $(SRCS:.c=.o)
