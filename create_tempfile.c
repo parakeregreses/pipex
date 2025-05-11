@@ -26,14 +26,14 @@ char	*ft_tempfilename(void)
 	return (tempfilename);
 }
 
-int	create_tempfile(char *limiter, char *name_file1)
+int	create_tempfile(char *limiter, char *name_file1, char **cmd_paths)
 {
 	char	*line;
 	int		fd_tempfile;
 
 	fd_tempfile = open(name_file1, O_RDWR | O_CREAT, 00777);
 	if (fd_tempfile == -1)
-		ft_perror_and_exit("cmd1");
+		ft_perror_and_exit("", cmd_paths);
 	line = get_next_line(1);
 	while (ft_strcmp(line, ft_strjoin(limiter, "\n")) != 0)
 	{

@@ -23,30 +23,30 @@ int	ft_initfile2(char *file2, int here_doc)
 	return (fd_file2);
 }
 
-void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, int here_doc)
+void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd)
 {
 	pid_t	pid;
 	char	**arguments;
 	int		fd_file2;
 
-	fd_file2 = ft_initfile2(arg.argv[arg.argc - 1], here_doc);
+	fd_file2 = ft_initfile2(arg.argv[arg.argc - 1], arg.hd);
 	if (fd_file2 == -1)
-		ft_perror_and_exit("initcmdn");
+		ft_perror_and_exit("", cmd);
 	pid = fork();
 	if (pid == 0)
 	{
 		if (close(0) == -1 || close(1) == -1
 			|| dup2(fd_file2, 1) == -1)
-			ft_perror_and_exit("cmdn");
+			ft_perror_and_exit("", cmd);
 		if (dup2(fd[IN], 0) == -1)
-			ft_perror_and_exit("cmdn");
+			ft_perror_and_exit("", cmd);
 		arguments = ft_split(arg.argv[arg.argc - 2], ' ');
 		execve(cmd_paths, arguments, arg.envp);
-		ft_perror_and_exit("execve n:");
+		ft_perror_and_exit("", cmd);
 	}
 	wait(NULL);
 	if (close(fd[IN] == -1))
-		ft_perror_and_exit("close(fd[IN])");
+		ft_perror_and_exit("", cmd);
 	if (close(fd_file2) == -1)
-		ft_perror_and_exit("close temp");
+		ft_perror_and_exit("", cmd);
 }

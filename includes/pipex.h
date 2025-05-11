@@ -44,12 +44,12 @@ char	**ft_parsecmd(t_arg arg, int here_doc);
 char	*ft_iscmd(char *cmd, char **envp);
 void	ft_cmd1simple(int fd1[2], t_arg arg, char **cmd_paths);
 void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths);
-int		create_tempfile(char *limiter, char *filename);
+int		create_tempfile(char *limiter, char *filename, char **cmd_paths);
 char	*ft_tempfilename(void);
-void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, int here_doc);
-void	ft_cmd(t_fds fds, char *cmd, char **envp, char *cmd_paths);
+void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd);
+void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i);
 void	ft_pipex(char ***cmd, t_arg arg);
-void	ft_perror_and_exit(char *error);
+void	ft_perror_and_exit(char *error, char **tab);
 
 enum e_booleen
 {

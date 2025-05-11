@@ -12,7 +12,10 @@
 
 #include "pipex.h"
 
-void	ft_cmd(t_fds fds, char *cmd, char **envp, char *cmd_paths)
+			// ft_cmd(fds, arg, *cmd, i);
+			// ft_cmd(fds, arg.argv[i + 1 + arg.hd], arg.envp, (cmd)[i - 1]);
+// void	ft_cmd(t_fds fds, char *cmd, char **envp, char *cmd_paths);
+void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i)
 {
 	pid_t	pid;
 	char	**arguments;
@@ -22,14 +25,14 @@ void	ft_cmd(t_fds fds, char *cmd, char **envp, char *cmd_paths)
 	{
 		if (close(0) == -1 || close(1) == -1
 			|| dup2(fds.fd1[IN], 0) == -1 || dup2(fds.fd2[OUT], 1) == -1)
-			ft_perror_and_exit("cmd");
+			ft_perror_and_exit("", cmd_paths);
 		if (close(fds.fd2[IN]) == -1)
-			ft_perror_and_exit("close fd2[IN]");
-		arguments = ft_split(cmd, ' ');
-		execve(cmd_paths, arguments, envp);
-		ft_perror_and_exit("execve even:");
+			ft_perror_and_exit("", cmd_paths);
+		arguments = ft_split(arg.argv[i + 1 + arg.hd], ' ');
+		execve(cmd_paths[i - 1], arguments, arg.envp);
+		ft_perror_and_exit("", cmd_paths);
 	}
 	wait(NULL);
 	if (close(fds.fd2[OUT]) == -1)
-		ft_perror_and_exit("close fd2[OUT]");
+		ft_perror_and_exit("", cmd_paths);
 }

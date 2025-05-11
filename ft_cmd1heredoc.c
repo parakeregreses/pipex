@@ -23,20 +23,20 @@ void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths)
 	pid = fork();
 	if (pid == 0)
 	{
-		fd_temp = create_tempfile(arg.argv[2], name_temp);
+		fd_temp = create_tempfile(arg.argv[2], name_temp, cmd_paths);
 		fd_temp = open(name_temp, O_RDONLY);
 		if (fd_temp == -1 || close(0) == -1 || close(1) == -1
 			|| dup2(fd_temp, 0) == -1 || dup2(fd1[OUT], 1) == -1)
-			ft_perror_and_exit("cmd1");
+			ft_perror_and_exit("", cmd_paths);
 		if (close(fd1[IN]) == -1)
-			ft_perror_and_exit("close(fd1[IN])");
+			ft_perror_and_exit("", cmd_paths);
 		arguments = ft_split(arg.argv[3], ' ');
 		execve(cmd_paths[0], arguments, arg.envp);
-		ft_perror_and_exit("execve 1:");
+		ft_perror_and_exit("", cmd_paths);
 	}
 	wait(NULL);
 	if (unlink(name_temp) == -1)
-		ft_perror_and_exit("unlink");
+		ft_perror_and_exit("", cmd_paths);
 	if (close(fd1[OUT]) == -1)
-		ft_perror_and_exit("close(fd1[OUT])");
+		ft_perror_and_exit("", cmd_paths);
 }

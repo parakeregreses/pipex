@@ -71,6 +71,8 @@ char	*ft_iscmd(char *cmd, char **envp)
 {
 	char	**paths;
 
+	if (access(cmd, F_OK | X_OK) == 0)
+		return (strdup(cmd));
 	paths = ft_splitpaths(envp);
 	if (paths == NULL)
 	{
