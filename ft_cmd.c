@@ -32,4 +32,6 @@ void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i)
 	wait(NULL);
 	if (close(fds.fd2[OUT]) == -1)
 		ft_perror_and_exit("", cmd_paths);
+	if (close(fds.fd1[IN]) == -1)
+		ft_perror_and_exit("", cmd_paths);
 }

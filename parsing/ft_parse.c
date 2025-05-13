@@ -21,6 +21,7 @@ int	narguments(t_arg arg)
 	}
 	return (0);
 }
+
 int	checkfile1(t_arg arg, int error)
 {
 	if (ft_isfile1(arg.argv[1], arg.hd) == FALSE)

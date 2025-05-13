@@ -12,16 +12,16 @@
 
 #include "pipex.h"
 
-void	ft_cmd1choice(int fd1[2], char ***cmd_paths_adr, t_arg arg)
+void	ft_cmd1choice(int pipe1[2], char ***cmd_paths_adr, t_arg arg)
 {
 	char	**cmd_paths;
 
 	cmd_paths = *cmd_paths_adr;
 	if (arg.hd == 0)
-		ft_cmd1simple(fd1, arg, cmd_paths);
+		ft_cmd1simple(pipe1, arg, cmd_paths);
 	else
-		ft_cmd1heredoc(fd1, arg, cmd_paths);
-	close(fd1[OUT]);
+		ft_cmd1heredoc(pipe1, arg, cmd_paths);
+	close(pipe1[OUT]);
 }
 
 t_fds	ft_structfd(int fd1[2], int fd2[2])
@@ -61,14 +61,16 @@ void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 		i++;
 	}
 	ft_cmdn(fds.fd2, arg, (*cmd)[i - 1], *cmd);
+	close(fds.fd1[IN]);
+	close(fds.fd1[OUT]);
 }
 
 void	ft_pipex(char ***cmd_paths_adr, t_arg arg)
 {
-	int		fd1[2];
+	int		pipe1[2];
 
-	if (pipe(fd1) == -1)
+	if (pipe(pipe1) == -1)
 		ft_perror_and_exit("", *cmd_paths_adr);
-	ft_cmd1choice(fd1, cmd_paths_adr, arg);
-	ft_pipex2(fd1, cmd_paths_adr, arg);
+	ft_cmd1choice(pipe1, cmd_paths_adr, arg);
+	ft_pipex2(pipe1, cmd_paths_adr, arg);
 }

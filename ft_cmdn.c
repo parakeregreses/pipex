@@ -41,6 +41,10 @@ void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd)
 		if (dup2(fd[IN], 0) == -1)
 			ft_perror_and_exit("", cmd);
 		arguments = ft_split(arg.argv[arg.argc - 2], ' ');
+		if (close(fd[IN] == -1))
+			ft_perror_and_exit("", cmd);
+		if (close(fd_file2) == -1)
+			ft_perror_and_exit("", cmd);
 		execve(cmd_paths, arguments, arg.envp);
 		ft_perror_and_exit("", cmd);
 	}
