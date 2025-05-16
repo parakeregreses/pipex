@@ -19,6 +19,7 @@ void	ft_cmd1simple(int pipe1[2], t_arg arg, char **cmd_paths)
 	int		fd_file1;
 
 	fd_file1 = open(arg.argv[1], O_RDONLY);
+	printf("fd open : %d\n", fd_file1);
 	pid = fork();
 	if (pid == 0)
 	{
@@ -35,9 +36,11 @@ void	ft_cmd1simple(int pipe1[2], t_arg arg, char **cmd_paths)
 		execve(cmd_paths[0], arguments, arg.envp);
 		ft_perror_and_exit("", cmd_paths);
 	}
+	printf("fd before wait : %d\n", fd_file1);
 	wait(NULL);
 	if (close(pipe1[OUT]) == -1)
 		ft_perror_and_exit("", cmd_paths);
 	if (close(fd_file1) == -1)
 		ft_perror_and_exit("", cmd_paths);
+	printf("fd closed : %d\n", fd_file1);
 }

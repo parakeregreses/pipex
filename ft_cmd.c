@@ -20,8 +20,7 @@ void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i)
 	pid = fork();
 	if (pid == 0)
 	{
-		if (close(0) == -1 || close(1) == -1
-			|| dup2(fds.fd1[IN], 0) == -1 || dup2(fds.fd2[OUT], 1) == -1)
+		if (dup2(fds.fd1[IN], 0) == -1 || dup2(fds.fd2[OUT], 1) == -1)
 			ft_perror_and_exit("", cmd_paths);
 		if (close(fds.fd2[IN]) == -1)
 			ft_perror_and_exit("", cmd_paths);
