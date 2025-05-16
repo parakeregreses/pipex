@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:02:04 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/05/09 21:49:53 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/16 15:34:09 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd)
 	int		fd_file2;
 
 	fd_file2 = ft_initfile2(arg.argv[arg.argc - 1], arg.hd);
+	dprintf(2, "fdfile2 : %d\n", fd_file2);
 	if (fd_file2 == -1)
 		ft_perror_and_exit("", cmd);
 	pid = fork();
@@ -42,15 +43,16 @@ void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd)
 			ft_perror_and_exit("", cmd);
 		arguments = ft_split(arg.argv[arg.argc - 2], ' ');
 		dprintf(2, "pipe[in] = %d\n", fd[IN]);
-		if (close(fd[IN] == -1))
+		if (close(fd[IN]) == -1)
 			ft_perror_and_exit("closefdincmdn\n", cmd);
 		if (close(fd_file2) == -1)
 			ft_perror_and_exit("", cmd);
 		execve(cmd_paths, arguments, arg.envp);
 		ft_perror_and_exit("", cmd);
 	}
+	dprintf(2, "fils2 : %d\n", pid);
 	wait(NULL);
-	if (close(fd[IN] == -1))
+	if (close(fd[IN]) == -1)
 		ft_perror_and_exit("", cmd);
 	if (close(fd_file2) == -1)
 		ft_perror_and_exit("", cmd);
