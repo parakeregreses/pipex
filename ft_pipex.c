@@ -61,11 +61,6 @@ void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 		i++;
 	}
 	ft_cmdn(fds.fd2, arg, (*cmd)[i - 1], *cmd);
-	if (i > 2)
-	{
-		close(fds.fd1[IN]);
-		close(fds.fd1[OUT]);
-	}
 }
 
 void	ft_pipex(char ***cmd_paths_adr, t_arg arg)
