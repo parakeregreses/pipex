@@ -27,7 +27,7 @@ MAKELIB = make $(LIBDIR)
 
 CC = cc
 
-FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
+FLAGS = -Wall -Wextra -Werror -g3 -I$(INCLUDE)
 
 all : $(NAME)
 

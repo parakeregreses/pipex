@@ -38,8 +38,10 @@ int	create_tempfile(char *limiter, char *name_file1, char **cmd_paths)
 	while (ft_strcmp(line, ft_strjoin(limiter, "\n")) != 0)
 	{
 		write(fd_tempfile, line, ft_strlen(line));
+		free(line);	
 		line = get_next_line(1);
 	}
+	free(line);
 	close(fd_tempfile);
 	return (fd_tempfile);
 }

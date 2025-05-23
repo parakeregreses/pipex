@@ -45,10 +45,11 @@ char	**ft_parse(t_arg arg)
 	{
 		commands[i - 2 - arg.hd] = ft_iscmd(arg.argv[i], arg.envp);
 		if (commands[i - 2 - arg.hd] == NULL)
-			error++;
+			ft_perror_and_exit("", commands);
 		i++;
 	}
 	if (error == 0)
 		return (commands);
+	ft_free_tab((void *)commands);
 	return (NULL);
 }
