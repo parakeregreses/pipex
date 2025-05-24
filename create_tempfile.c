@@ -30,17 +30,23 @@ int	create_tempfile(char *limiter, char *name_file1, char **cmd_paths)
 {
 	char	*line;
 	int		fd_tempfile;
+	char	*lim_return;
 
 	fd_tempfile = open(name_file1, O_RDWR | O_CREAT, 00777);
 	if (fd_tempfile == -1)
+	{
+		free(name_file1);
 		ft_perror_and_exit("", cmd_paths);
+	}
+	lim_return = ft_strjoin(limiter, "\n");
 	line = get_next_line(1);
-	while (ft_strcmp(line, ft_strjoin(limiter, "\n")) != 0)
+	while (ft_strcmp(line, lim_return) != 0)
 	{
 		write(fd_tempfile, line, ft_strlen(line));
-		free(line);	
+		free(line);
 		line = get_next_line(1);
 	}
+	free(lim_return);
 	free(line);
 	close(fd_tempfile);
 	return (fd_tempfile);
