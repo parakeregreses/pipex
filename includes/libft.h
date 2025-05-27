@@ -101,5 +101,6 @@ int		ft_print_udec(unsigned int nb);
 int		ft_print_lowhex(unsigned int nb);
 int		ft_print_uphex(unsigned int nb);
 char	*ft_firstword(char *str, char c);
+void	ft_free_tab_full(void **tab, int n);
 
 #endif

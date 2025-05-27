@@ -29,8 +29,9 @@ void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd)
 	char	**arguments;
 	int		fd_file2;
 	int		status;
+	int		i;
 
-	status = 0;
+	i = 0;
 	fd_file2 = ft_initfile2(arg.argv[arg.argc - 1], arg.hd);
 	pid = fork();
 	if (pid == 0)
@@ -45,7 +46,8 @@ void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd)
 		execve(cmd_paths, arguments, arg.envp);
 		ft_perror_and_exit("", cmd);
 	}
-	wait(&status);
-	if (close(fd[IN]) == -1 || close(fd_file2) == -1 || status != 0)
+	while (i++ < arg.argc - 3 - arg.hd)
+		wait(&status);
+	if (close(fd[IN]) == -1 || close(fd_file2) == -1)
 		ft_perror_and_exit("", cmd);
 }

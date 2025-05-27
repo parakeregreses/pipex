@@ -37,7 +37,7 @@ char	**ft_parse(t_arg arg)
 
 	error = narguments(arg);
 	error = checkfile1(arg, error);
-	commands = malloc(sizeof(char *) * (arg.argc - 2 - arg.hd));
+	commands = ft_calloc(sizeof(char *), (arg.argc - 2 - arg.hd));
 	if (!commands)
 		return (NULL);
 	i = 2 + arg.hd;
@@ -45,11 +45,11 @@ char	**ft_parse(t_arg arg)
 	{
 		commands[i - 2 - arg.hd] = ft_iscmd(arg.argv[i], arg.envp);
 		if (commands[i - 2 - arg.hd] == NULL)
-			ft_perror_and_exit("", commands);
+			error++;
 		i++;
 	}
 	if (error == 0)
 		return (commands);
-	ft_free_tab((void *)commands);
+	ft_free_tab_full((void *)commands, arg.argc - 2 - arg.hd);
 	return (NULL);
 }

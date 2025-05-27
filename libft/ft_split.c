@@ -69,6 +69,8 @@ char	**ft_split(char const *s, char c)
 
 	i = 0;
 	j = 0;
+	if (s[0] == 0)
+		return (NULL);
 	tab = malloc(sizeof(char *) * (ft_nwords(s, c) + 1));
 	if (!tab)
 		return (NULL);

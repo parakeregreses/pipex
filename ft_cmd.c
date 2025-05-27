@@ -16,12 +16,13 @@ void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i)
 {
 	pid_t	pid;
 	char	**arguments;
-	int		status;
+	// int		status;
 
-	status = 0;
 	pid = fork();
 	if (pid == 0)
 	{
+		if (cmd_paths[i - 1] == NULL)
+			ft_perror_and_exit("", NULL);
 		if (dup2(fds.fd1[IN], 0) == -1 || dup2(fds.fd2[OUT], 1) == -1
 			|| close(fds.fd2[IN]) == -1 || close(fds.fd1[IN]) == -1
 			|| close(fds.fd2[OUT]) == -1)
@@ -32,7 +33,7 @@ void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i)
 		execve(cmd_paths[i - 1], arguments, arg.envp);
 		ft_perror_and_exit("", cmd_paths);
 	}
-	wait(&status);
-	if (close(fds.fd2[OUT]) == -1 || close(fds.fd1[IN]) == -1 || status != 0)
+	// wait(&status);
+	if (close(fds.fd2[OUT]) == -1 || close(fds.fd1[IN]) == -1)
 		ft_perror_and_exit("", cmd_paths);
 }
