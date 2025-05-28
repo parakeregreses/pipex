@@ -26,7 +26,7 @@ char	*ft_tempfilename(void)
 	return (tempfilename);
 }
 
-int	create_tempfile(char *limiter, char *name_file1, char **cmd_paths)
+int	create_tempfile(char *lim, char *name_file1, char **cmd_paths, t_arg arg)
 {
 	char	*line;
 	int		fd_tempfile;
@@ -36,9 +36,9 @@ int	create_tempfile(char *limiter, char *name_file1, char **cmd_paths)
 	if (fd_tempfile == -1)
 	{
 		free(name_file1);
-		ft_perror_and_exit("", cmd_paths);
+		ft_perror_and_exit("", cmd_paths, arg);
 	}
-	lim_return = ft_strjoin(limiter, "\n");
+	lim_return = ft_strjoin(lim, "\n");
 	line = get_next_line(1);
 	while (ft_strcmp(line, lim_return) != 0)
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 18:03:22 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/05/09 21:45:16 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/28 13:12:54 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,6 @@ int	main(int argc, char **argv, char **envp)
 		return (0);
 	ft_pipex(&cmd_paths, arg);
 	if (cmd_paths != NULL)
-		ft_free_tab((void *)cmd_paths);
+		ft_free_tab_full((void *)cmd_paths, arg.argc - 3 - arg.hd);
 	return (0);
 }

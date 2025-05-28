@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipex.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 10:48:56 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/15 19:37:55 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/28 13:08:10 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,13 @@ char	**ft_parsecmd(t_arg arg, int here_doc);
 char	*ft_iscmd(char *cmd, char **envp);
 void	ft_cmd1simple(int fd1[2], t_arg arg, char **cmd_paths);
 void	ft_cmd1heredoc(int fd1[2], t_arg arg, char **cmd_paths);
-int		create_tempfile(char *limiter, char *filename, char **cmd_paths);
+int		create_tempfile(char *lim, char *filename, char **cmd_paths, t_arg arg);
 char	*ft_tempfilename(void);
 void	ft_cmdn(int fd[2], t_arg arg, char *cmd_paths, char **cmd);
 void	ft_cmd(t_fds fds, t_arg arg, char **cmd_paths, int i);
 void	ft_pipex(char ***cmd, t_arg arg);
-void	ft_perror_and_exit(char *error, char **tab);
+void	ft_perror_and_exit(char *error, char **tab, t_arg arg);
+void	free_and_exit_child(char **cmd_paths, t_arg arg);
 
 enum e_booleen
 {

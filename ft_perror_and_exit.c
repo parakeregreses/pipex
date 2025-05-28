@@ -12,9 +12,9 @@
 
 #include "pipex.h"
 
-void	ft_perror_and_exit(char *error, char **tab)
+void	ft_perror_and_exit(char *error, char **tab, t_arg arg)
 {
-	ft_free_tab((void *)tab);
+	ft_free_tab_full((void *)tab, arg.argc - 3 - arg.hd);
 	perror(error);
 	exit(EXIT_FAILURE);
 }

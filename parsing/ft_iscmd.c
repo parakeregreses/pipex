@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_iscmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 17:48:02 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/15 19:02:31 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/28 13:08:31 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,7 @@ char	*ft_findpathforeachcommand(char **paths, char *cmd)
 	{
 		pathwithslash = ft_strjoin(paths[i++], "/");
 		simple_cmd = ft_firstword(cmd, ' ');
-		cmdi = ft_strjoin(pathwithslash, simple_cmd);
-		free(pathwithslash);
-		free(simple_cmd);
+		cmdi = ft_strjoinfree(pathwithslash, simple_cmd);
 		if (access(cmdi, F_OK | X_OK) == 0)
 		{
 			ft_free_tab((void **)paths);

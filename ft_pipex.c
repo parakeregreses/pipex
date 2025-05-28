@@ -47,14 +47,14 @@ void	ft_pipex2(int fd1[2], char ***cmd, t_arg arg)
 		if (i % 2 == 0)
 		{
 			if (pipe(fd2) == -1)
-				ft_perror_and_exit("", *cmd);
+				ft_perror_and_exit("", *cmd, arg);
 			fds = ft_structfd(fd1, fd2);
 			ft_cmd(fds, arg, *cmd, i);
 		}
 		if (i % 2 != 0)
 		{
 			if (pipe(fd1) == -1)
-				ft_perror_and_exit("", *cmd);
+				ft_perror_and_exit("", *cmd, arg);
 			fds = ft_structfd(fd2, fd1);
 			ft_cmd(fds, arg, *cmd, i);
 		}
@@ -68,7 +68,7 @@ void	ft_pipex(char ***cmd_paths_adr, t_arg arg)
 	int		pipe1[2];
 
 	if (pipe(pipe1) == -1)
-		ft_perror_and_exit("", *cmd_paths_adr);
+		ft_perror_and_exit("", *cmd_paths_adr, arg);
 	ft_cmd1choice(pipe1, cmd_paths_adr, arg);
 	ft_pipex2(pipe1, cmd_paths_adr, arg);
 }

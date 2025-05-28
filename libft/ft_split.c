@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaine-b <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/02 07:09:04 by jlaine-b          #+#    #+#             */
-/*   Updated: 2024/11/02 08:11:20 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/05/28 13:10:35 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static unsigned int	ft_nwords(char const *s, char c)
 	return (n);
 }
 
-static void	ft_free(char **tab, unsigned int imax)
+static void	*ft_free(char **tab, unsigned int imax)
 {
 	unsigned int	i;
 
@@ -40,6 +40,7 @@ static void	ft_free(char **tab, unsigned int imax)
 	while (i < imax)
 		free(tab[i++]);
 	free(tab);
+	return (NULL);
 }
 
 static char	*ft_fill(unsigned int j, char const *s, char c)
@@ -81,8 +82,7 @@ char	**ft_split(char const *s, char c)
 		tab[i++] = ft_fill(j, s, c);
 		if (tab[i - 1] == NULL)
 		{
-			ft_free(tab, i - 1);
-			return (NULL);
+			return (ft_free(tab, i - 1));
 		}
 		while (s[j] != '\0' && s[j] != c)
 			j++;
